@@ -1,45 +1,25 @@
 <title>CFB Model Report</title>
-<style>
-:root{--bg:#ffffff;--fg:#16191d;--muted:#5b636d;--line:#e3e6ea;--card:#f7f8fa;
---pos:#0a7d3f;--neg:#b3261e;--warn:#8a6100;--accent:#1a4f8a;}
+<style>:root{--bg:#ffffff;--fg:#16191d;--muted:#5b636d;--line:#e3e6ea;
+--card:#f7f8fa;--pos:#0a7d3f;--neg:#b3261e;--warn:#8a6100;--accent:#1a4f8a;}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
 --bg:#0f1216;--fg:#e8eaed;--muted:#9aa3ad;--line:#272c33;--card:#161a20;
 --pos:#4ade80;--neg:#f87171;--warn:#fbbf24;--accent:#7fb2ee;}}
-*{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);
-font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:24px}
-h1{font-size:22px;margin:0 0 4px}
-.sub{color:var(--muted);font-size:13px;margin-bottom:18px}
-.note{background:var(--card);border-left:3px solid var(--warn);padding:12px 14px;
-border-radius:4px;margin-bottom:20px;font-size:13px;color:var(--fg)}
-.note b{color:var(--warn)}
-.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px}
-table{border-collapse:collapse;width:100%;min-width:1180px;font-variant-numeric:tabular-nums}
-th{background:var(--card);text-align:right;padding:9px 10px;font-size:11px;
-text-transform:uppercase;letter-spacing:.04em;color:var(--muted);
-border-bottom:1px solid var(--line);white-space:nowrap;position:sticky;top:0}
-th.l,td.l{text-align:left}
-td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+font:14px/1.55 -apple-system,"Segoe UI",Roboto,sans-serif;padding:22px 26px 60px}
+h1{font-size:20px;margin:0 0 4px}
+.sub{color:var(--muted);font-size:12.5px;margin:0 0 18px}
+h2{font-size:15px;margin:24px 0 6px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;
+color:var(--muted);text-align:left;padding:6px 10px;border-bottom:1px solid var(--line)}
+td{padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
 tr:last-child td{border-bottom:none}
 tr:hover td{background:var(--card)}
-.game{font-weight:600}
 .dim{color:var(--muted);font-size:12px}
-.pill{display:inline-block;padding:2px 7px;border-radius:10px;font-size:11px;font-weight:600}
-.play{background:rgba(10,125,63,.14);color:var(--pos)}
-.lean{background:rgba(138,97,0,.16);color:var(--warn)}
-.nobet{background:rgba(120,120,120,.16);color:var(--muted)}
-.avoid{background:rgba(179,38,30,.14);color:var(--neg)}
-.sep{border-left:2px solid var(--line)}
-footer{margin-top:22px;color:var(--muted);font-size:12px;line-height:1.7}
-h2{font-size:16px;margin:30px 0 4px}
-.rec{background:var(--card);border:1px solid var(--line);border-radius:6px;
-padding:12px 14px;margin:10px 0 16px;font-size:13px;line-height:1.8;
-white-space:pre-wrap;font-variant-numeric:tabular-nums}
-.win{color:var(--pos);font-weight:600}
-.loss{color:var(--neg);font-weight:600}
-.pushr{color:var(--muted);font-weight:600}
-code{background:var(--card);padding:1px 5px;border-radius:3px}
-</style>
+.game{font-weight:600}
+.wrap{overflow-x:auto}
+.live{color:var(--pos);font-weight:700}
+.fin{color:var(--muted);font-weight:600}</style>
 <style>
 .sn-nav{display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap}
 .sn-tab{padding:7px 14px;border-radius:7px;font-size:13px;font-weight:600;
@@ -52,113 +32,10 @@ border:1px solid var(--line)}
 <a class="sn-tab" href="results.html">Season Results</a>
 <a class="sn-tab" href="schedule.html">Schedule</a>
 <a class="sn-tab" href="live.html">Live Scores</a></nav>
-<h1>College Football Model Report</h1>
-<div class="sub">Generated 2026-11-28 23:59 &middot;
-11 games &middot; 11 with a market line &middot;
-ratings fit on 3692 games through 2026</div>
-
-<style>
-.rs-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-gap:12px;margin:0 0 18px}
-.rs-tile{background:var(--card);border:1px solid var(--line);border-radius:8px;
-padding:12px 14px}
-.rs-k{font-size:11px;text-transform:uppercase;letter-spacing:.05em;
-color:var(--muted);margin-bottom:2px}
-.rs-v{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
-.rs-n{font-size:12px;color:var(--muted);margin:2px 0 10px;
-font-variant-numeric:tabular-nums}
-.rs-track{position:relative;height:8px;border-radius:4px;background:var(--line)}
-.rs-fill{position:absolute;left:0;top:0;bottom:0;border-radius:4px;
-background:var(--accent)}
-.rs-tick{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--fg);
-opacity:.65}
-.rs-be{font-size:10.5px;color:var(--muted);margin-top:5px}
-.rs-up{color:var(--pos);font-size:14px}
-.rs-down{color:var(--neg);font-size:14px}
-.rs-dim{color:var(--muted)}
-</style><div class="rs-strip"><div class="rs-tile"><div class="rs-k">Spread picks</div>
-<div class="rs-v">47.8% <span class="rs-down">&#9660;</span></div>
-<div class="rs-n">322&ndash;352&ndash;11 &middot; ROI -8.8% at &minus;110</div>
-<div class="rs-track"><span class="rs-fill" style="width:47.77%"></span>
-<span class="rs-tick" style="left:52.38%"></span></div></div><div class="rs-tile"><div class="rs-k">Over / Under picks</div>
-<div class="rs-v">49.5% <span class="rs-down">&#9660;</span></div>
-<div class="rs-n">339&ndash;346 &middot; ROI -5.5% at &minus;110</div>
-<div class="rs-track"><span class="rs-fill" style="width:49.49%"></span>
-<span class="rs-tick" style="left:52.38%"></span></div></div><div class="rs-tile"><div class="rs-k">Straight-up winner</div>
-<div class="rs-v">73.3% <span class="rs-up">&#9650;</span></div>
-<div class="rs-n">502&ndash;183</div>
-<div class="rs-track"><span class="rs-fill" style="width:73.28%"></span>
-<span class="rs-tick" style="left:50.00%"></span></div></div></div><div class="rs-be" style="margin:-12px 0 16px">Every locked pick counts &mdash; graded against the closing line over 685 finished games. The tick is the &minus;110 break-even; above it a record makes money, below it it loses.</div>
-
-<div class="wrap"><table><tr>
-<th class="l">Game</th><th class="l">Kickoff</th><th>Status</th>
-<th>Sim Score</th><th>Win %</th>
-<th class="sep">Market Line</th><th>Spread Pick</th><th>Cover %</th>
-<th class="sep">Market O/U</th><th>O/U Pick</th><th>Cover %</th>
-</tr><tr>
-<td class="l game">Tennessee at Vanderbilt</td><td class="l dim">Sat 6:00 PM CT</td>
-<td><span class="pill play">LOCKED</span></td>
-<td>31.0 &ndash; 20.5<br><span class="dim">total 51.5</span></td><td>Tennessee 75%</td>
-<td class="sep">Vanderbilt +13.5</td><td>Vanderbilt +13.5</td><td><b>57.2%</b></td>
-<td class="sep">42.5</td><td>OVER 42.5</td><td><b>71.9%</b></td>
-</tr><tr>
-<td class="l game">Purdue at Indiana</td><td class="l dim">Sat 6:00 PM CT</td>
-<td><span class="pill play">LOCKED</span></td>
-<td>12.8 &ndash; 39.1<br><span class="dim">total 51.9</span></td><td>Indiana 95%</td>
-<td class="sep">Indiana -23.5</td><td>Indiana -23.5</td><td><b>58.3%</b></td>
-<td class="sep">53.5</td><td>UNDER 53.5</td><td><b>55.2%</b></td>
-</tr><tr>
-<td class="l game">Washington at Oregon</td><td class="l dim">Sat 6:30 PM CT</td>
-<td><span class="pill play">LOCKED</span></td>
-<td>19.2 &ndash; 33.5<br><span class="dim">total 52.7</span></td><td>Oregon 82%</td>
-<td class="sep">Oregon -13.5</td><td>Oregon -13.5</td><td><b>52.6%</b></td>
-<td class="sep">51.5</td><td>OVER 51.5</td><td><b>52.6%</b></td>
-</tr><tr>
-<td class="l game">Pittsburgh at California</td><td class="l dim">Sat 6:30 PM CT</td>
-<td><span class="pill play">LOCKED</span></td>
-<td>33.6 &ndash; 19.7<br><span class="dim">total 53.3</span></td><td>Pittsburgh 81%</td>
-<td class="sep">California +9.5</td><td>Pittsburgh -9.5</td><td><b>62.7%</b></td>
-<td class="sep">47.5</td><td>OVER 47.5</td><td><b>62.3%</b></td>
-</tr><tr>
-<td class="l game">Auburn at Alabama</td><td class="l dim">Sat 6:30 PM CT</td>
-<td><span class="pill play">LOCKED</span></td>
-<td>19.3 &ndash; 34.9<br><span class="dim">total 54.2</span></td><td>Alabama 84%</td>
-<td class="sep">Alabama -12.5</td><td>Alabama -12.5</td><td><b>59.2%</b></td>
-<td class="sep">52.5</td><td>OVER 52.5</td><td><b>51.7%</b></td>
-</tr><tr>
-<td class="l game">Nevada at UNLV</td><td class="l dim">Sat 8:00 PM CT</td>
-<td><span class="pill play">LOCKED</span></td>
-<td>19.8 &ndash; 29.1<br><span class="dim">total 48.9</span></td><td>UNLV 74%</td>
-<td class="sep">UNLV -4</td><td>UNLV -4</td><td><b>62.2%</b></td>
-<td class="sep">44.5</td><td>OVER 44.5</td><td><b>61.4%</b></td>
-</tr><tr>
-<td class="l game">Arizona State at Arizona</td><td class="l dim">Sat 8:00 PM CT</td>
-<td><span class="pill play">LOCKED</span></td>
-<td>22.5 &ndash; 32.8<br><span class="dim">total 55.2</span></td><td>Arizona 74%</td>
-<td class="sep">Arizona -9.5</td><td>Arizona -9.5</td><td><b>53.0%</b></td>
-<td class="sep">52.5</td><td>OVER 52.5</td><td><b>55.5%</b></td>
-</tr><tr>
-<td class="l game">Baylor at Houston</td><td class="l dim">Sat 8:30 PM CT</td>
-<td><span class="pill play">LOCKED</span></td>
-<td>26.3 &ndash; 30.1<br><span class="dim">total 56.4</span></td><td>Houston 60%</td>
-<td class="sep">Houston -3.5</td><td>Houston -3.5</td><td><b>50.6%</b></td>
-<td class="sep">56.5</td><td>UNDER 56.5</td><td><b>50.9%</b></td>
-</tr><tr>
-<td class="l game">Texas State at Utah State</td><td class="l dim">Sat 8:30 PM CT</td>
-<td><span class="pill play">LOCKED</span></td>
-<td>31.7 &ndash; 26.3<br><span class="dim">total 58.0</span></td><td>Texas State 64%</td>
-<td class="sep">Utah State +7.5</td><td>Utah State +7.5</td><td><b>56.2%</b></td>
-<td class="sep">53.5</td><td>OVER 53.5</td><td><b>60.2%</b></td>
-</tr><tr>
-<td class="l game">Oregon State at Fresno State</td><td class="l dim">Sat 9:00 PM CT</td>
-<td><span class="pill play">LOCKED</span></td>
-<td>28.3 &ndash; 27.9<br><span class="dim">total 56.2</span></td><td>Oregon State 51%</td>
-<td class="sep">Fresno State -1.5</td><td>Oregon State +1.5</td><td><b>53.1%</b></td>
-<td class="sep">59.5</td><td>UNDER 59.5</td><td><b>60.2%</b></td>
-</tr><tr>
-<td class="l game">Sacramento State at Hawai&#x27;i</td><td class="l dim">Sat 10:00 PM CT</td>
-<td><span class="pill play">LOCKED</span></td>
-<td>15.6 &ndash; 32.0<br><span class="dim">total 47.5</span></td><td>Hawai&#x27;i 87%</td>
-<td class="sep">Hawai'i -13.5</td><td>Hawai&#x27;i -13.5</td><td><b>58.4%</b></td>
-<td class="sep">39.5</td><td>OVER 39.5</td><td><b>70.3%</b></td>
-</tr></table></div>
+<h1>No college football games today</h1>
+<div class="sub">Checked Sunday, November 29, 2026. The model found no games kicking off in the
+next 1 day(s). Today's slate appears here automatically the morning it
+plays, and picks lock shortly before each kickoff.<br><br>
+Meanwhile: <b>Season Results</b> has the graded record, <b>Schedule</b> has
+every upcoming game, and <b>Live Scores</b> updates while games are being
+played.</div>
