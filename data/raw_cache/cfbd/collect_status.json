@@ -1,10 +1,17 @@
 {
- "utc": "2026-12-05T03:48:04Z",
+ "utc": "2026-12-05T21:28:22Z",
  "season_tables": "",
- "box": "box scores up to date",
+ "box": "box scores: fetched 1 week(s), 9 game payloads",
  "advgame": {
   "endpoint": "/stats/game/advanced",
-  "fetched": [],
+  "fetched": [
+   [
+    2026,
+    14,
+    "regular",
+    18
+   ]
+  ],
   "error": null,
   "remaining": 0
  }
